@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoVerse — Sticky Notes Board</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Fredoka:wght@400;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2.3">
+</head>
+<body>
+
+    <!-- Sparkly background overlay -->
+    <div class="grid-overlay"></div>
+
+    <!-- App Header -->
+    <header class="app-header">
+        <h1 class="title">MemoVerse</h1>
+        
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <button id="addBtn" aria-label="Add a new note">
+                <span class="btn-icon">➕</span>
+                <span class="btn-text">Add Note</span>
+            </button>
+            <button id="themeBtn" aria-label="Toggle theme">
+                <span class="theme-icon">🌙</span>
+                <span class="theme-text">Dark Mode</span>
+            </button>
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="search" placeholder="Search notes..." autocomplete="off">
+            </div>
+        </div>
+    </header>
+
+    <!-- Notes Board -->
+    <main id="board"></main>
+
+    <!-- Footer -->
+    <footer>
+        Made with <span class="heart">❤️</span> by Lakshiya
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js?v=2.3"></script>
+</body>
+</html>

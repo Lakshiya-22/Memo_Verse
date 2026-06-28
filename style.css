@@ -1,0 +1,552 @@
+/* ==========================================================================
+   DESIGN SYSTEM & CSS VARIABLES
+   ========================================================================== */
+:root {
+    --bg-light: #f5f6fa;
+    --bg-dark: #121214;
+    --text-light: #2d3748;
+    --text-dark: #f7fafc;
+    --header-bg-light: rgba(245, 246, 250, 0.8);
+    --header-bg-dark: rgba(18, 18, 20, 0.8);
+    
+    --primary-color: #6366f1;
+    --primary-hover: #4f46e5;
+    --primary-text: #ffffff;
+    
+    --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 16px -6px rgba(0, 0, 0, 0.05);
+    --card-shadow-hover: 0 20px 35px -5px rgba(0, 0, 0, 0.15), 0 12px 24px -6px rgba(0, 0, 0, 0.1);
+    
+    --font-ui: Arial, Helvetica, sans-serif;
+    --font-handwriting: Arial, Helvetica, sans-serif;
+    
+    --border-radius-sm: 8px;
+    --border-radius-md: 16px;
+    --border-radius-lg: 24px;
+    
+    --transition-speed: 0.3s;
+    --transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   BASE STYLES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-ui);
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    overflow-x: auto;
+    overflow-y: auto;
+    transition: background-color var(--transition-speed) var(--transition-easing), 
+                color var(--transition-speed) var(--transition-easing);
+    min-height: 100vh;
+}
+
+body.dark {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+/* Sparkly board background grid pattern */
+.grid-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+    background-image: 
+        radial-gradient(rgba(0, 0, 0, 0.05) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(0, 0, 0, 0.05) 1.5px, var(--bg-light) 1.5px);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
+    transition: background-image var(--transition-speed) var(--transition-easing),
+                opacity var(--transition-speed) var(--transition-easing);
+}
+
+body.dark .grid-overlay {
+    opacity: 0.25;
+    background-image: 
+        radial-gradient(rgba(255, 255, 255, 0.05) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(255, 255, 255, 0.05) 1.5px, var(--bg-dark) 1.5px);
+}
+
+/* ==========================================================================
+   APP HEADER & TOOLBAR
+   ========================================================================== */
+.app-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 20000;
+    backdrop-filter: blur(12px);
+    background-color: var(--header-bg-light);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    transition: background-color var(--transition-speed) var(--transition-easing),
+                border-bottom var(--transition-speed) var(--transition-easing);
+}
+
+body.dark .app-header {
+    background-color: var(--header-bg-dark);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.title {
+    font-family: "Comic Sans MS", cursive;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #4f46e5, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    cursor: default;
+    user-select: none;
+    position: relative;
+}
+
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Buttons */
+.toolbar button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--border-radius-md);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s var(--transition-easing);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+#addBtn {
+    background-color: var(--primary-color);
+    color: var(--primary-text);
+}
+
+#addBtn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+}
+
+#addBtn:active {
+    transform: translateY(0);
+}
+
+#themeBtn {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: var(--text-light);
+}
+
+body.dark #themeBtn {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--text-dark);
+}
+
+#themeBtn:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+body.dark #themeBtn:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+#themeBtn:active {
+    transform: translateY(0);
+}
+
+/* Search bar */
+.search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    font-size: 14px;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+#search {
+    padding: 10px 16px 10px 40px;
+    border: 1.5px solid rgba(0, 0, 0, 0.1);
+    border-radius: var(--border-radius-md);
+    outline: none;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    width: 220px;
+    background-color: transparent;
+    color: var(--text-light);
+    transition: all 0.2s var(--transition-easing);
+}
+
+body.dark #search {
+    border-color: rgba(255, 255, 255, 0.15);
+    color: var(--text-dark);
+}
+
+#search:focus {
+    width: 280px;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    background-color: #ffffff;
+}
+
+body.dark #search:focus {
+    background-color: #1e1e24;
+}
+
+/* ==========================================================================
+   NOTES BOARD & NOTES
+   ========================================================================== */
+#board {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    padding: 110px 40px 60px;
+    z-index: 10;
+}
+
+/* Notes Cards styling */
+.note {
+    position: absolute;
+    width: 260px;
+    min-height: 200px;
+    padding: 16px;
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+    transition: transform 0.2s var(--transition-easing), 
+                box-shadow 0.2s var(--transition-easing), 
+                opacity 0.2s var(--transition-easing), 
+                width 0.1s linear, 
+                height 0.1s linear;
+    animation: notePopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.note:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: rotate(0deg) scale(1.02) !important;
+}
+
+.note:active {
+    cursor: grabbing;
+}
+
+/* Pop in Animation */
+@keyframes notePopIn {
+    0% {
+        transform: scale(0.6) rotate(-10deg);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1) rotate(var(--rot, 0deg));
+        opacity: 1;
+    }
+}
+
+/* Delete/shrink animation class */
+.note.deleting {
+    transform: scale(0.4) rotate(15deg) !important;
+    opacity: 0 !important;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.36, -0.07, 0.19, 0.97) !important;
+}
+
+/* Hide note due to search filter */
+.note.hidden-note {
+    transform: scale(0.7) !important;
+    opacity: 0.15 !important;
+    pointer-events: none;
+    filter: blur(1.5px);
+}
+
+/* Pinned visual status */
+.note.pinned {
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15), 0 0 0 2px var(--primary-color);
+    cursor: default;
+}
+
+.note.pinned:hover {
+    transform: scale(1.01) !important;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2), 0 0 0 3px var(--primary-color);
+}
+
+/* Note Header buttons layout */
+.note-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
+    user-select: none;
+}
+
+/* Mini buttons within the note */
+.note-btn {
+    border: none;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(4px);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 6px;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s var(--transition-easing);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.note-btn:hover {
+    transform: scale(1.15);
+    background: rgba(255, 255, 255, 0.75);
+}
+
+.note-btn:active {
+    transform: scale(0.95);
+}
+
+.pinBtn {
+    opacity: 0.4;
+    transition: all 0.2s var(--transition-easing);
+}
+
+.note.pinned .pinBtn {
+    opacity: 1;
+    transform: rotate(-45deg);
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.note-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.note textarea {
+    width: 100%;
+    flex: 1;
+    border: none;
+    outline: none;
+    resize: none;
+    background: transparent;
+    font-size: 16px;
+    line-height: 1.4;
+    font-family: var(--font-handwriting);
+    color: #1e293b; /* Keep text dark even in dark mode for realistic contrast on colorful paper */
+    padding-right: 4px;
+    touch-action: auto;
+}
+
+/* Custom Resize Handle styling for touch/mouse resize */
+.resize-handle {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 14px;
+    height: 14px;
+    cursor: se-resize;
+    background: linear-gradient(135deg, transparent 50%, rgba(0, 0, 0, 0.15) 50%);
+    z-index: 20;
+    border-bottom-right-radius: var(--border-radius-sm);
+    touch-action: none;
+}
+
+body.dark .resize-handle {
+    background: linear-gradient(135deg, transparent 50%, rgba(255, 255, 255, 0.3) 50%);
+}
+
+/* Customize note's scrollbar */
+.note textarea::-webkit-scrollbar {
+    width: 4px;
+}
+
+.note textarea::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+footer {
+    position: fixed;
+    bottom: 15px;
+    right: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #718096;
+    z-index: 1000;
+    pointer-events: none;
+    user-select: none;
+    transition: color var(--transition-speed);
+}
+
+body.dark footer {
+    color: #a0aec0;
+}
+
+.heart {
+    display: inline-block;
+    color: #e53e3e;
+    animation: beat 1s infinite alternate;
+}
+
+@keyframes beat {
+    to { transform: scale(1.2); }
+}
+
+/* ==========================================================================
+   SCROLLBAR FOR APP
+   ========================================================================== */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+}
+
+body.dark ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border: 3px solid transparent;
+    background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+    border: 3px solid transparent;
+    background-clip: content-box;
+}
+
+body.dark ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border: 3px solid transparent;
+    background-clip: content-box;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+/* Mobile view (Tablets and phones) */
+@media screen and (max-width: 768px) {
+    .app-header {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+        align-items: stretch;
+    }
+
+    .title {
+        text-align: center;
+    }
+    
+    .title::after {
+        right: auto;
+        margin-left: 5px;
+    }
+
+    .toolbar {
+        flex-direction: row;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .toolbar button {
+        flex: 1;
+        justify-content: center;
+        min-width: 110px;
+        padding: 8px 12px;
+    }
+
+    .search-container {
+        width: 100%;
+    }
+
+    #search {
+        width: 100%;
+    }
+
+    #search:focus {
+        width: 100%;
+    }
+
+    #board {
+        padding-top: 230px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .note {
+        width: 240px;
+        min-height: 190px;
+        animation: notePopIn 0.35s ease-out;
+    }
+
+    .note:hover {
+        transform: scale(1.02) !important;
+    }
+
+    footer {
+        position: static;
+        width: 100%;
+        text-align: center;
+        padding: 20px 0;
+        pointer-events: auto;
+    }
+}
+
+/* Small screen phones */
+@media screen and (max-width: 480px) {
+    .toolbar button {
+        font-size: 13px;
+    }
+
+    #board {
+        padding-top: 185px;
+    }
+}
